@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
 // Ao publicar uma versão nova, troque o número abaixo (v1 -> v2).
-const VERSION = 'oab-1fase-v1';
+const VERSION = 'oab-1fase-v2';
 const FONTS = 'oab-fonts';
 const CORE = [
   './',

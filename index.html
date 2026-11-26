@@ -206,6 +206,50 @@ textarea{width:100%;min-height:190px;border-radius:14px;border:1px solid var(--l
  .stem{font-size:17px}
  .toast{bottom:96px}
 }
+
+/* bento "Hoje" (references: Daybridge / Canvas bento grids, Badgey card stack) */
+.greet{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.greet .muted{font-size:15px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:14px;margin-top:24px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;position:relative;overflow:hidden;transition:transform .18s}
+button.tile:hover{transform:translateY(-2px)}
+.tile .k{font-size:13px;font-weight:600;color:var(--ink2)}
+.tile .big{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.tile .go{margin-top:auto;color:var(--blue);font-weight:500;font-size:15px}
+.tile.lead{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#1d1d1f,#3a3a3c);color:#f5f5f7;border:0;padding:30px}
+.tile.lead .k{color:#a1a1a6}.tile.lead h2{color:#fff;font-size:clamp(26px,3.2vw,36px);margin-top:6px}
+.tile.lead p{color:#c7c7cc;margin-top:8px;max-width:38ch}
+.tile.lead .btn{margin-top:auto;align-self:flex-start;background:#fff;color:#1d1d1f}
+.tile.wide{grid-column:span 2}
+.tile.blue{background:linear-gradient(150deg,#0a84ff,#0040dd);color:#fff;border:0}.tile.blue .k,.tile.blue .go{color:rgba(255,255,255,.8)}
+.mini{position:absolute;right:-18px;bottom:-26px;display:grid;grid-template-columns:repeat(5,22px);gap:5px;transform:rotate(-12deg);opacity:.9}
+.mini i{width:22px;height:22px;border-radius:6px;background:linear-gradient(145deg,var(--g1),var(--g2))}
+.ringsm{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--c,var(--green)) calc(var(--p)*1%),var(--fill) 0);display:grid;place-items:center;flex:none}
+.ringsm>span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:14px;font-weight:700}
+.row{display:flex;align-items:center;gap:14px}
+.stack{position:absolute;right:20px;top:22px;width:74px;height:56px}
+.stack i{position:absolute;inset:0;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.stack i:nth-child(1){transform:rotate(-10deg) translate(-6px,4px)}.stack i:nth-child(2){transform:rotate(6deg) translate(4px,2px)}
+.stack i:nth-child(3){background:linear-gradient(145deg,#5e5ce6,#0a84ff);border:0}
+/* first-run guide */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.38);display:grid;place-items:end center;padding:16px;animation:fade .25s}
+.sheet>div{background:var(--card);border-radius:28px;max-width:520px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:up .35s cubic-bezier(.2,.8,.2,1);margin-bottom:env(safe-area-inset-bottom,0px)}
+.steps{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center}
+.steps b{display:block;font-size:16px}.steps span{font-size:14px;color:var(--ink2)}
+.steps .ic{width:40px;height:40px;font-size:15px}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.sheet{place-items:center}}
+/* swipeable flashcard */
+.fcard.drag{transition:none}
+.swipehint{display:flex;justify-content:space-between;font-size:13px;color:var(--ink3);margin-top:10px}
+.fcard .stamp{position:absolute;top:22px;z-index:3;padding:6px 12px;border-radius:10px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;backface-visibility:hidden}
+.stamp.l{left:22px;background:var(--rbg);color:var(--red);transform:rotateY(180deg)}.stamp.r{right:22px;background:var(--gbg);color:var(--green);transform:rotateY(180deg)}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .bento{gap:10px;grid-auto-rows:minmax(132px,auto)}.tile .row{flex-wrap:wrap;gap:10px}.ringsm{width:54px;height:54px}.ringsm>span{width:42px;height:42px;font-size:13px}.tile{padding:18px;border-radius:20px}.tile.lead{padding:22px}
+ .qnav.sticky{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);margin:20px -18px -18px;padding:12px 18px;border-top:1px solid var(--line);border-radius:0 0 20px 20px;z-index:5}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -263,23 +307,49 @@ function render(){
 function go(tab,keep){V.tab=tab;if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);render();if(!keep)window.scrollTo({top:0})}
 
 /* ---------- ESTUDO ---------- */
+function hello(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+function nextStep(){
+ const z=V.quiz;if(z&&!z.done)return{t:'Continue seu treino',p:`Você parou na questão ${z.i+1} de ${z.ids.length}.`,b:'Continuar',attr:'data-tab="questoes"'};
+ const st=C.study.map(s=>({s,pr:progress(s.id)})).filter(o=>o.pr.done>=4).map(o=>({...o,a:pct(o.pr.ok,o.pr.done)})).sort((a,b)=>a.a-b.a);
+ const done=progress().done;
+ if(!done)return{t:'Comece por Ética',p:'São 8 questões com leis curtas. É o melhor ponto de partida para quem está começando.',b:'Estudar Ética',attr:'data-subj="etica"'};
+ if(st.length&&st[0].a<60)return{t:`Reforce ${st[0].s.nome}`,p:`Seu acerto aqui está em ${st[0].a}%. Leia o resumo e treine de novo.`,b:'Abrir resumo',attr:`data-subj="${st[0].s.id}"`};
+ const nt=C.study.find(s=>!progress(s.id).done);
+ if(nt)return{t:`Agora, ${nt.nome}`,p:`Você ainda não fez questões desta matéria. Ela vale ${nt.q} ${nt.q>1?'pontos':'ponto'} na prova.`,b:'Estudar',attr:`data-subj="${nt.id}"`};
+ return{t:'Faça um simulado',p:'Você já passou por todas as matérias. Teste o ritmo de prova com 50 questões.',b:'Fazer simulado',attr:'data-act="sim"'};
+}
+const GUIDE=[['Estudo','Leia o resumo, os macetes e as pegadinhas de cada matéria.'],['Questões','Responda provas reais e veja na hora se acertou e por quê.'],['Discursivas','Escreva respostas e receba Correto, Meio correto ou Incorreto.'],['Flashcards','Vire o cartão e arraste para a direita se acertou, para a esquerda se errou.'],['Prováveis','Comece pelos temas com mais chance de cair.']];
+function guide(){
+ const el=document.createElement('div');el.className='sheet';el.setAttribute('role','dialog');el.setAttribute('aria-label','Como usar');
+ el.innerHTML=`<div><h2>Como usar</h2><p class="muted" style="margin-top:6px">Cinco abas, um caminho simples.</p><ol class="steps">${GUIDE.map((g,i)=>`<li><span class="ic" style="--g1:${['#0a84ff','#30d158','#ff9f0a','#5e5ce6','#ff375f'][i]};--g2:${['#0040dd','#1e8e3e','#c93400','#3634a3','#c4002d'][i]}">${i+1}</span><div><b>${g[0]}</b><span>${g[1]}</span></div></li>`).join('')}</ol><button class="btn pri" style="width:100%" data-close>Começar a estudar</button></div>`;
+ const close=()=>{el.remove();S.seen=1;save()};
+ el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-close]'))close()});
+ document.body.appendChild(el);el.querySelector('[data-close]').focus();
+}
+
 function progress(d){const qs=Q.filter(x=>!d||x.d===d);let done=0,ok=0;qs.forEach(x=>{if(x.id in S.ans){done++;ok+=S.ans[x.id]}});return{total:qs.length,done,ok}}
 function rEstudo(){
  if(V.subj)return rSubject(V.subj);
  let n=0;const cells=C.study.map(s=>Array.from({length:s.q},()=>{n++;return `<div class="cell" data-d="${s.id}" data-n="${n}" style="--g1:${s.g[0]};--g2:${s.g[1]};animation-delay:${n*9}ms" title="${esc(s.nome)}">${n}</div>`}).join('')).join('');
  const p=progress();const fcOk=Object.values(S.fc).filter(v=>v===1).length;
  const dDone=Object.values(S.disc).filter(x=>x&&x.v==='correto').length;
+ const nx=nextStep(),top=C.prov.top.slice().sort((a,b)=>b.chance-a.chance)[0],acc=p.done?pct(p.ok,p.done):0,dl=daysLeft();
+ const mini=C.study.slice(0,10).map(s=>`<i style="--g1:${s.g[0]};--g2:${s.g[1]}"></i>`).join('');
  app.innerHTML=`
- <section class="hero">
-  <div><h1>Estude o que cai.</h1><p class="lead" style="margin-top:14px">A prova tem 80 questões em 20 matérias e você precisa de 40 acertos. Este é o mapa do caderno: toque em uma matéria para estudar.</p></div>
-  <div class="card pad"><div class="map" id="map" aria-label="Mapa das 80 questões">${cells}</div><p class="maplabel" id="maplabel" style="margin-top:14px">Passe o dedo ou o mouse pelo mapa para ver cada bloco da prova.</p></div>
+ <section>
+  <div class="greet"><div><p class="muted">${hello()}</p><h1 style="margin-top:4px">Estude o que cai.</h1></div><button class="link" data-act="guide">Como usar</button></div>
+  <div class="bento">
+   <div class="tile lead"><span class="k">Próximo passo</span><h2>${esc(nx.t)}</h2><p>${esc(nx.p)}</p><button class="btn" ${nx.attr}>${esc(nx.b)}</button><div class="mini" aria-hidden="true">${mini}</div></div>
+   <div class="tile"><span class="k">Faltam</span><span class="big">${dl}</span><span class="small muted">dias para a prova · 10 jan</span></div>
+   <button class="tile" data-tab="questoes"><span class="k">Seu acerto</span><div class="row"><div class="ringsm" style="--p:${acc};--c:${acc>=50?'var(--green)':'var(--orange)'}"><span>${p.done?acc+'%':'—'}</span></div><span class="small muted">${p.done} de ${Q.length} questões feitas</span></div><span class="go">Treinar ›</span></button>
+   <button class="tile wide" data-tp="${esc(top.tp)}" data-d="${top.d}"><span class="k">Tema mais provável</span><div class="row" style="margin-top:4px">${ic(top.d)}<div><b style="font-size:18px;letter-spacing:-.02em">${esc(top.tp)}</b><div class="small muted">${esc(D[top.d].nome)} · ${top.chance}% de chance</div></div></div><span class="go">Treinar ${top.n} questões ›</span></button>
+   <button class="tile" data-tab="flashcards"><div class="stack" aria-hidden="true"><i></i><i></i><i></i></div><span class="k">Flashcards</span><span class="big" style="font-size:40px">${fcOk}</span><span class="small muted">de ${C.flash.length} dominados</span><span class="go">Revisar ›</span></button>
+   <button class="tile blue" data-act="sim"><span class="k">Simulado</span><b style="font-size:24px;letter-spacing:-.02em;line-height:1.15">50 questões como na prova</b><span class="go">Começar ›</span></button>
+  </div>
  </section>
- <div class="stats" style="margin-top:16px">
-  <div class="stat"><b>${p.done}</b><span class="small muted">de ${Q.length} questões feitas</span></div>
-  <div class="stat"><b>${p.done?pct(p.ok,p.done)+'%':'—'}</b><span class="small muted">de acerto${p.done&&pct(p.ok,p.done)>=50?' · na linha de aprovação':''}</span></div>
-  <div class="stat"><b>${fcOk}</b><span class="small muted">de ${C.flash.length} flashcards dominados</span></div>
-  <div class="stat"><b>${dDone}/10</b><span class="small muted">discursivas corretas</span></div>
- </div>
+ <section class="sec"><div class="sechead"><h2>Mapa da prova</h2><p class="small muted">80 questões, 20 matérias · precisa de 40</p></div>
+  <div class="card pad"><div class="map" id="map" aria-label="Mapa das 80 questões">${cells}</div><p class="maplabel" id="maplabel" style="margin-top:14px">Toque em um bloco para abrir a matéria.</p></div>
+ </section>
  <section class="sec"><div class="sechead"><h2>Matérias</h2><p class="small muted">Ordenadas como na prova</p></div>
  <div class="subjects">${C.study.map(s=>{const pr=progress(s.id);return `<button class="card subj" data-subj="${s.id}">${ic(s.id)}<div style="flex:1"><div class="t">${esc(s.nome)}</div><div class="tiny muted">${s.q} ${s.q>1?'questões':'questão'} · ${pr.done?pct(pr.ok,pr.done)+'% de acerto':pr.total+' para treinar'}</div><div class="bar"><i style="width:${pct(pr.done,pr.total)}%;background:linear-gradient(90deg,${s.g[0]},${s.g[1]})"></i></div></div></button>`}).join('')}</div></section>
  <section class="sec grid3">
@@ -339,7 +409,7 @@ function rQuest(){
   ${answered?`<div class="fb">${p===x.c?`<div class="verdict g">${CHECK} Correta</div>`:`<div class="verdict r">${CROSS} Resposta certa: ${L[x.c]}</div>`}
    ${x.why?`<p>${esc(x.why)}</p>`:''}${x.law?`<div class="law">Base legal: ${esc(x.law)}</div>`:''}
    ${Object.keys(x.w).length?`<details><summary>Por que as outras estão erradas</summary>${Object.entries(x.w).map(([k,v])=>`<p class="wrong"><b>${k})</b> ${esc(v)}</p>`).join('')}</details>`:''}</div>`:''}
-  <div class="qnav"><button class="btn sm" data-act="prev" ${z.i?'':'disabled'}>Anterior</button>${answered?`<button class="btn pri" data-act="next">${z.i+1<z.ids.length?'Próxima':'Ver resultado'}</button>`:`<span class="tiny muted">Toque em uma alternativa · teclas A a D</span>`}</div>
+  <div class="qnav sticky"><button class="btn sm" data-act="prev" ${z.i?'':'disabled'}>Anterior</button>${answered?`<button class="btn pri" data-act="next">${z.i+1<z.ids.length?'Próxima':'Ver resultado'}</button>`:`<span class="tiny muted">Toque em uma alternativa · teclas A a D</span>`}</div>
  </article>`;
 }
 function rSetup(){
@@ -456,14 +526,26 @@ function rFlash(){
   body=`<div class="prog"><span class="small muted" style="white-space:nowrap">${f.pos+1} de ${f.ids.length}</span><div class="bar"><i style="width:${pct(f.pos,f.ids.length)}%"></i></div><span class="small" style="white-space:nowrap"><b style="color:var(--green)">${f.ok}</b> · <b style="color:var(--red)">${f.err}</b></span></div>
   <div class="flip"><div class="fcard ${f.flip?'on':''}" id="fcard" role="button" tabindex="0" aria-label="Virar cartão">
    <div class="face"><div class="qhead">${ic(c[0],'s')}<span class="qtag">${esc(D[c[0]].nome)}</span>${st===0?'<span class="badge r" style="margin-left:auto">Errei antes</span>':st===1?'<span class="badge g" style="margin-left:auto">Já acertei</span>':''}</div><div class="txt">${esc(c[1])}</div><p class="fhint">Toque para ver a resposta · espaço</p></div>
-   <div class="face b"><div class="qhead">${ic(c[0],'s')}<span class="qtag">Resposta</span></div><div class="txt">${esc(c[2])}</div><p class="fhint">Seja honesto: você sabia?</p></div>
+   <span class="stamp l">Errei</span><span class="stamp r">Acertei</span><div class="face b"><div class="qhead">${ic(c[0],'s')}<span class="qtag">Resposta</span></div><div class="txt">${esc(c[2])}</div><p class="fhint">Seja honesto: você sabia?</p></div>
   </div></div>
-  <div class="fbtns"><button class="btn err" data-fmark="0" ${f.flip?'':'disabled'}>Errei</button><button class="btn ok" data-fmark="1" ${f.flip?'':'disabled'}>Acertei</button></div>`;
+  ${f.flip?'<div class="swipehint"><span>‹ arraste: errei</span><span>acertei ›</span></div>':''}<div class="fbtns"><button class="btn err" data-fmark="0" ${f.flip?'':'disabled'}>Errei</button><button class="btn ok" data-fmark="1" ${f.flip?'':'disabled'}>Acertei</button></div>`;
  }
  app.innerHTML=`<div class="fwrap"><h1>Flashcards</h1><p class="lead" style="margin-top:12px">Leia a pergunta, tente lembrar, vire o cartão e marque se acertou. Os erros ficam guardados para você revisar.</p>
  <div class="chips rail" style="margin-top:22px">${chips}</div>
  ${errs&&f.pos<f.ids.length&&!f.errMode?`<button class="link" data-act="ferr">Revisar só os ${errs} que errei</button>`:''}
  <div style="margin-top:14px">${body}</div></div>`;
+ bindSwipe();
+}
+
+
+function bindSwipe(){
+ const card=$('#fcard');if(!card)return;let x0=null,dx=0,moved=false;
+ card.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;moved=false;card.setPointerCapture(e.pointerId)});
+ card.addEventListener('pointermove',e=>{if(x0===null||!V.fc.flip)return;dx=e.clientX-x0;if(Math.abs(dx)>8){moved=true;card.classList.add('drag');card.style.transform=`rotateY(180deg) translateX(${-dx}px) rotate(${-dx/18}deg)`;card.querySelector('.stamp.l').style.opacity=dx<-30?Math.min(1,-dx/120):0;card.querySelector('.stamp.r').style.opacity=dx>30?Math.min(1,dx/120):0}});
+ const end=()=>{if(x0===null)return;x0=null;card.classList.remove('drag');
+  if(moved&&Math.abs(dx)>90){card._swiped=true;fmark(dx>0?1:0);return}
+  card.style.transform='';card.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);if(moved)card._swiped=true};
+ card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
 }
 
 /* ---------- PROVÁVEIS ---------- */
@@ -500,10 +582,10 @@ document.addEventListener('click',e=>{
  if(ds.fd){startDeck(ds.fd,false);rFlash();return}
  if(ds.fmark!==undefined){fmark(+ds.fmark);return}
  if(ds.pexp!==undefined){V.pexp[ds.pexp]=!V.pexp[ds.pexp];rProv();return}
- if(t.id==='fcard'){V.fc.flip=!V.fc.flip;t.classList.toggle('on',V.fc.flip);document.querySelectorAll('[data-fmark]').forEach(b=>b.disabled=!V.fc.flip);return}
+ if(t.id==='fcard'){if(t._swiped){t._swiped=false;return}V.fc.flip=!V.fc.flip;t.classList.toggle('on',V.fc.flip);setTimeout(rFlash,V.fc.flip?520:0);return}
  const a=ds.act;if(!a)return;
  const z=V.quiz;
- ({home(){V.subj=null;render();window.scrollTo({top:0})},
+ ({guide(){guide()},home(){V.subj=null;render();window.scrollTo({top:0})},
   start(){V.qset.wrong=$('#onlywrong').checked;startQuiz({...V.qset,label:'Treino'})},
   sim(){startQuiz({sim:true,label:'Simulado'})},
   next(){if(z.i+1<z.ids.length)z.i++;else z.done=true;rQuest();window.scrollTo({top:0})},
@@ -539,6 +621,7 @@ Promise.all([fetch('questoes.json').then(r=>r.json()),fetch('conteudo.json').the
  Q=q;C=c;C.study.forEach(s=>D[s.id]=s);
  const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))V.tab=h;
  render();
+ if(!S.seen)setTimeout(guide,400);
 }).catch(()=>{app.innerHTML='<div class="card empty"><h2>Não foi possível carregar o material.</h2><p style="margin-top:8px">Recarregue a página para tentar de novo.</p></div>'});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 }
