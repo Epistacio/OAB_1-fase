@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OAB 1ª Fase</title>
+<meta name="description" content="Estudo para a 1ª fase da OAB: resumos, questões, discursivas, flashcards e temas mais prováveis.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OAB">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday study tool, calm and exact, in the manner of Apple's own apps
+   IDEA   the exam booklet itself: 80 numbered questions in 20 subjects, the map you study against
+   PICTURE the 80-cell exam map at the top of Estudo; the live question card in Questões; the flip card
+   COLOUR white cards on #f5f5f7, ink #1d1d1f, one blue for action, green/orange/red only for verdicts; subject icons carry the colour
+   TYPE   SF Pro (system) with Inter fallback; 48/28/17/13
+   LAYOUT glass top bar with segmented control on laptop, iOS tab bar on phone; one centred 1080px column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f5f5f7,#2c2c2e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#6e6e73,#a1a1a6);--ink3:light-dark(#86868b,#8e8e93);
+--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));
+--blue:light-dark(#0071e3,#2997ff);--green:light-dark(#1a7f37,#30d158);--orange:light-dark(#b25000,#ff9f0a);--red:light-dark(#d70015,#ff453a);
+--gbg:light-dark(#e8f7ec,rgba(48,209,88,.16));--obg:light-dark(#fff3e0,rgba(255,159,10,.16));--rbg:light-dark(#ffeceb,rgba(255,69,58,.16));--bbg:light-dark(#e8f1fd,rgba(41,151,255,.16));
+--glass:light-dark(rgba(245,245,247,.78),rgba(0,0,0,.72));
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:-.011em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;letter-spacing:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+a{color:var(--blue);text-decoration:none}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);font-weight:700}
+h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}
+.muted{color:var(--ink2)}.small{font-size:14px}.tiny{font-size:13px}
+.top{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topin{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(20px,env(safe-area-inset-left,0px));min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;margin:0 auto}
+.seg button{padding:6px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;min-height:32px}
+.seg button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.count{font-size:13px;color:var(--ink2);white-space:nowrap;text-align:right;line-height:1.25}
+.count b{color:var(--ink);font-weight:600;display:block;font-size:14px}
+.tabbar{display:none}
+main{max-width:1120px;margin:0 auto;padding:36px max(20px,env(safe-area-inset-left,0px)) 80px}
+.card{background:var(--card);border-radius:20px;border:1px solid var(--line)}
+.pad{padding:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:980px;font-weight:500;font-size:16px;background:var(--fill);transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{min-height:36px;padding:0 16px;font-size:14px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.link{color:var(--blue);font-weight:500;font-size:15px;padding:8px 0;min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 6px;border-radius:980px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+.chip.plain{padding:0 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ic{--g1:#0a84ff;--g2:#0040dd;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:11px;background:linear-gradient(145deg,var(--g1),var(--g2));color:#fff;font-weight:600;font-size:16px;letter-spacing:-.02em;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.ic.s{width:24px;height:24px;border-radius:7px;font-size:10.5px}
+.ic.l{width:64px;height:64px;border-radius:15px;font-size:23px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bar{height:8px;border-radius:99px;background:var(--fill);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.sec{margin-top:48px}
+.sechead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+/* exam map */
+.hero{display:grid;gap:28px}
+.map{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:1;border-radius:24%;background:linear-gradient(145deg,var(--g1),var(--g2));display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:11px;font-weight:600;transition:opacity .2s,transform .2s;animation:pop .5s backwards}
+.map:hover .cell{opacity:.25}.map .cell.on{opacity:1;transform:scale(1.06)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.maplabel{min-height:24px;font-size:15px;color:var(--ink2)}
+.maplabel b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.stat{background:var(--card);padding:18px 20px}
+.stat b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.subj{display:flex;gap:14px;align-items:center;padding:14px 16px;text-align:left;width:100%;transition:transform .15s}
+.subj:hover{transform:translateY(-2px)}
+.subj .t{font-weight:600;font-size:16px;line-height:1.25}
+.subj .bar{margin-top:8px;height:5px}
+/* subject page */
+.back{margin-bottom:12px}
+.shead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.lead{font-size:clamp(19px,2.2vw,22px);line-height:1.45;margin-top:22px;max-width:62ch;letter-spacing:-.015em}
+.ess h3{margin-bottom:8px}.ess p{font-size:16px;color:var(--ink2);line-height:1.55}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 140px 52px auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow .pct{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.mac{background:var(--card2);border-radius:16px;padding:18px}
+.mac b{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.warn{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.warn:first-child{border-top:0}
+.warn svg{flex:none;width:20px;height:20px;color:var(--orange);margin-top:2px}
+.num{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;align-items:baseline}
+.num dt{font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.num dd{margin:0;color:var(--ink2);padding-bottom:10px}
+/* quiz */
+.setup{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.label{font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 10px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qtag{display:block;font-size:14px;color:var(--ink2);line-height:1.35;flex:1}.qtag b{color:var(--ink);font-weight:600}.qtag.ex{flex:none;margin-left:auto}
+.stem{font-size:18px;line-height:1.6;white-space:pre-line;letter-spacing:-.012em}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;line-height:1.5;transition:background .15s,border-color .15s}
+.opt:hover{background:var(--card2)}
+.opt .l{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-weight:600;font-size:15px}
+.opt.ok{background:var(--gbg);border-color:var(--green)}.opt.ok .l{background:var(--green);color:#fff}
+.opt.bad{background:var(--rbg);border-color:var(--red)}.opt.bad .l{background:var(--red);color:#fff}
+.opt.dim{opacity:.55}
+.opts.locked .opt{pointer-events:none}
+.fb{margin-top:20px;border-radius:16px;padding:20px;background:var(--card2)}
+.verdict{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.verdict.g{color:var(--green)}.verdict.r{color:var(--red)}.verdict.o{color:var(--orange)}
+.law{margin-top:14px;padding-left:14px;border-left:3px solid var(--line);font-size:15px;color:var(--ink2);line-height:1.55}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:500;color:var(--blue);font-size:15px;min-height:32px;display:flex;align-items:center}
+.wrong{font-size:15px;color:var(--ink2);margin-top:8px}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.prog .bar{flex:1}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--c,var(--blue)) calc(var(--p)*1%),var(--fill) 0);display:grid;place-items:center;flex:none}
+.ring>div{width:124px;height:124px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring b{font-size:34px;letter-spacing:-.03em;line-height:1}
+.res{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.drow{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 56px;gap:12px;align-items:center;padding:8px 0;font-size:15px}
+.drow .bar{height:6px}
+/* discursivas */
+.dlist{display:grid;gap:10px}
+.ditem{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;text-align:left;width:100%}
+.dnum{font-size:15px;color:var(--ink3);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.badge.g{background:var(--gbg);color:var(--green)}.badge.o{background:var(--obg);color:var(--orange)}.badge.r{background:var(--rbg);color:var(--red)}.badge.n{background:var(--fill);color:var(--ink2)}
+textarea{width:100%;min-height:190px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:16px/1.55 var(--font);padding:14px 16px;resize:vertical}
+.vbox{border-radius:18px;padding:22px;margin-top:20px}
+.vbox.g{background:var(--gbg)}.vbox.o{background:var(--obg)}.vbox.r{background:var(--rbg)}
+.vbox .big{font-size:26px;font-weight:700;letter-spacing:-.025em}
+.ans{margin-top:16px;background:var(--card);border-radius:14px;padding:16px 18px}
+.ans h3{font-size:15px;color:var(--ink2);margin-bottom:6px}
+.pts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:15px}
+.pts li{display:flex;gap:8px}
+/* flashcards */
+.fwrap{max-width:720px;margin:0 auto}
+.flip{perspective:1600px;margin:18px 0}
+.fcard{position:relative;width:100%;min-height:340px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.fcard.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:32px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.face.b{transform:rotateY(180deg)}
+.face .txt{flex:1;display:grid;place-items:center;text-align:center;font-size:clamp(20px,2.6vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.35;padding:16px 0}
+.face.b .txt{font-weight:500;font-size:clamp(18px,2.2vw,21px)}
+.fhint{text-align:center;font-size:13px;color:var(--ink3)}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fbtns .btn{min-height:54px;font-size:17px;font-weight:600}
+.btn.err{background:var(--rbg);color:var(--red)}.btn.ok{background:var(--gbg);color:var(--green)}
+/* provaveis */
+.prow{display:grid;grid-template-columns:24px 24px minmax(0,1fr) 110px 44px auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+.rank{font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums;text-align:right}
+.prow .t{font-weight:600;font-size:16px;line-height:1.3}
+.prow .bar i{background:linear-gradient(90deg,#ff9f0a,#ff375f)}
+.pdet{grid-column:3/-1;font-size:15px;color:var(--ink2);margin:0;padding-left:18px}
+.pdet li{margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.empty{padding:40px 20px;text-align:center;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.skel{height:420px;border-radius:20px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.foot{margin-top:56px;font-size:13px;color:var(--ink3);line-height:1.6}
+@media (max-width:980px){.count{display:none}}
+@media (max-width:860px){.setup,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ #seg,.count{display:none}.topin{justify-content:center;min-height:48px}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .tabbar button{display:grid;justify-items:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--ink3);padding:4px 0;min-height:48px}
+ .tabbar svg{width:25px;height:25px}
+ .tabbar button[aria-selected=true]{color:var(--blue)}
+ main{padding-top:22px;padding-bottom:120px}
+ .map{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+ .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+ .trow{grid-template-columns:minmax(0,1fr) 70px 44px;}.trow .act{grid-column:1/-1}
+ .prow{grid-template-columns:22px 24px minmax(0,1fr) 44px}.prow .bar{grid-column:3/4;grid-row:2}.prow .act{grid-column:3/-1}
+ .pdet{grid-column:3/-1;padding-left:16px}
+ .pad{padding:18px}.face{padding:22px}.fcard{min-height:300px}
+ .chips.rail{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px;scrollbar-width:none}.chips.rail::-webkit-scrollbar{display:none}.chips.rail>*{flex:none}
+ .simcard{order:-1}
+ .qtag.ex{order:3;flex-basis:100%;margin-left:36px}
+ .ditem{grid-template-columns:44px minmax(0,1fr)}.ditem .badge{grid-column:2;justify-self:start}
+ .stem{font-size:17px}
+ .toast{bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topin">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1d1f"/><path d="M16 7v18M10 25h12M8 12h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M8 12l-3 7h6zM24 12l-3 7h6z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>OAB 1ª Fase</div>
+  <nav class="seg" role="tablist" aria-label="Seções" id="seg"></nav>
+  <div class="count" id="count"></div>
+ </div>
+</header>
+<main id="app"><div class="skel"></div></main>
+<nav class="tabbar" role="tablist" aria-label="Seções" id="tabbar"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const TABS=[
+ ["estudo","Estudo",'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
+ ["questoes","Questões",'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.5l2.8 2.8L16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ["discursivas","Discursivas",'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
+ ["flashcards","Flashcards",'<rect x="3" y="6" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
+ ["provaveis","Mais prováveis",'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.4 2-4.5.3 1.5 1 2.5 2 3 .2-3.5-.4-6 1-8.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const app=$('#app');
+let Q=[],C=null,D={},S={},V={tab:'estudo',subj:null,quiz:null,qset:{d:'all',n:20,wrong:false},disc:null,fc:null,fdeck:'all',pexp:{},pall:false};
+try{S=JSON.parse(localStorage.getItem('oab48')||'{}')}catch(e){S={}}
+S.ans=S.ans||{};S.fc=S.fc||{};S.disc=S.disc||{};
+const save=()=>{try{localStorage.setItem('oab48',JSON.stringify(S))}catch(e){}};
+let sampleP=null;
+try{sampleP=window.claude&&typeof window.claude.use==='function'?window.claude.use('sample'):null}catch(e){sampleP=null}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const ic=(d,cls='')=>{const s=D[d];return `<span class="ic ${cls}" style="--g1:${s.g[0]};--g2:${s.g[1]}" aria-hidden="true">${esc(s.ab)}</span>`};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const short=d=>D[d].nome.replace(/^Direito (do |da |de )?/,'');
+const WARN='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="14.4" r="1" fill="currentColor"/></svg>';
+const CHECK='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CROSS='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+const HALF='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+function nav(){
+ const b=t=>`<button role="tab" aria-selected="${V.tab===t[0]}" data-tab="${t[0]}">${t[1]}</button>`;
+ $('#seg').innerHTML=TABS.map(b).join('');
+ $('#tabbar').innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${V.tab===t[0]}" data-tab="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]==='Mais prováveis'?'Prováveis':t[1]}</button>`).join('');
+}
+function daysLeft(){const t=new Date(C.meta.prova+'T13:00:00-03:00')-new Date();return Math.max(0,Math.floor(t/864e5))}
+function render(){
+ nav();
+ const dl=daysLeft();
+ $('#count').innerHTML=`<b>${dl} dias</b>para a prova · 10 jan`;
+ ({estudo:rEstudo,questoes:rQuest,discursivas:rDisc,flashcards:rFlash,provaveis:rProv})[V.tab]();
+}
+function go(tab,keep){V.tab=tab;if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);render();if(!keep)window.scrollTo({top:0})}
+
+/* ---------- ESTUDO ---------- */
+function progress(d){const qs=Q.filter(x=>!d||x.d===d);let done=0,ok=0;qs.forEach(x=>{if(x.id in S.ans){done++;ok+=S.ans[x.id]}});return{total:qs.length,done,ok}}
+function rEstudo(){
+ if(V.subj)return rSubject(V.subj);
+ let n=0;const cells=C.study.map(s=>Array.from({length:s.q},()=>{n++;return `<div class="cell" data-d="${s.id}" data-n="${n}" style="--g1:${s.g[0]};--g2:${s.g[1]};animation-delay:${n*9}ms" title="${esc(s.nome)}">${n}</div>`}).join('')).join('');
+ const p=progress();const fcOk=Object.values(S.fc).filter(v=>v===1).length;
+ const dDone=Object.values(S.disc).filter(x=>x&&x.v==='correto').length;
+ app.innerHTML=`
+ <section class="hero">
+  <div><h1>Estude o que cai.</h1><p class="lead" style="margin-top:14px">A prova tem 80 questões em 20 matérias e você precisa de 40 acertos. Este é o mapa do caderno: toque em uma matéria para estudar.</p></div>
+  <div class="card pad"><div class="map" id="map" aria-label="Mapa das 80 questões">${cells}</div><p class="maplabel" id="maplabel" style="margin-top:14px">Passe o dedo ou o mouse pelo mapa para ver cada bloco da prova.</p></div>
+ </section>
+ <div class="stats" style="margin-top:16px">
+  <div class="stat"><b>${p.done}</b><span class="small muted">de ${Q.length} questões feitas</span></div>
+  <div class="stat"><b>${p.done?pct(p.ok,p.done)+'%':'—'}</b><span class="small muted">de acerto${p.done&&pct(p.ok,p.done)>=50?' · na linha de aprovação':''}</span></div>
+  <div class="stat"><b>${fcOk}</b><span class="small muted">de ${C.flash.length} flashcards dominados</span></div>
+  <div class="stat"><b>${dDone}/10</b><span class="small muted">discursivas corretas</span></div>
+ </div>
+ <section class="sec"><div class="sechead"><h2>Matérias</h2><p class="small muted">Ordenadas como na prova</p></div>
+ <div class="subjects">${C.study.map(s=>{const pr=progress(s.id);return `<button class="card subj" data-subj="${s.id}">${ic(s.id)}<div style="flex:1"><div class="t">${esc(s.nome)}</div><div class="tiny muted">${s.q} ${s.q>1?'questões':'questão'} · ${pr.done?pct(pr.ok,pr.done)+'% de acerto':pr.total+' para treinar'}</div><div class="bar"><i style="width:${pct(pr.done,pr.total)}%;background:linear-gradient(90deg,${s.g[0]},${s.g[1]})"></i></div></div></button>`}).join('')}</div></section>
+ <section class="sec grid3">
+  <div class="card pad"><h3>Comece por Ética</h3><p class="muted small" style="margin-top:6px">São 8 questões com leis curtas. É a melhor troca de tempo por ponto da prova.</p></div>
+  <div class="card pad"><h3>Depois, as matérias de 6</h3><p class="muted small" style="margin-top:6px">Constitucional, Civil, Processo Civil, Penal e Processo Penal somam 30 questões.</p></div>
+  <div class="card pad"><h3>Não pule as de 2</h3><p class="muted small" style="margin-top:6px">São 9 matérias pequenas que somam 18 pontos e costumam repetir os mesmos temas.</p></div>
+ </section>`;
+ const map=$('#map'),lab=$('#maplabel');
+ const show=d=>{map.querySelectorAll('.cell').forEach(c=>c.classList.toggle('on',c.dataset.d===d));const s=D[d];const cs=[...map.querySelectorAll(`.cell[data-d="${d}"]`)];lab.innerHTML=`${ic(d,'s')} <b>${esc(s.nome)}</b> · questões ${cs[0].dataset.n} a ${cs[cs.length-1].dataset.n} · ${s.q} pontos`};
+ map.addEventListener('pointerover',e=>{const c=e.target.closest('.cell');if(c)show(c.dataset.d)});
+ map.addEventListener('pointerleave',()=>map.querySelectorAll('.cell').forEach(c=>c.classList.remove('on')));
+ map.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){V.subj=c.dataset.d;render();window.scrollTo({top:0})}});
+}
+function rSubject(id){
+ const s=D[id],pr=progress(id),rows=(C.prov.by[id]||[]).filter(r=>r.n>0||r.ext);
+ app.innerHTML=`
+ <button class="link back" data-act="home">‹ Matérias</button>
+ <div class="shead">${ic(id,'l')}<div><h1 style="font-size:clamp(30px,4.4vw,44px)">${esc(s.nome)}</h1><p class="muted" style="margin-top:6px">${s.q} de 80 questões · ${pct(s.q,80)}% da prova · ${pr.total} questões reais no banco</p></div></div>
+ <p class="lead">${esc(s.frase)}</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn pri" data-train="${id}">Treinar questões de ${esc(short(id))}</button><button class="btn" data-fdeck="${id}">Revisar flashcards</button></div>
+ ${rows.length?`<section class="sec"><div class="sechead"><h2>O que mais cai</h2><p class="small muted">Chance estimada de aparecer na próxima prova</p></div><div class="card pad">${rows.map(r=>`<div class="trow"><div><div style="font-weight:600">${esc(r.tp)}</div><div class="tiny muted">${r.n} ${r.n===1?'questão':'questões'} no seu material${r.ext?` · ${r.ext} nas provas 35 a 45`:''}</div></div><div class="bar"><i style="width:${r.chance}%;background:linear-gradient(90deg,${s.g[0]},${s.g[1]})"></i></div><div class="pct">${r.chance}%</div><div class="act">${r.n?`<button class="btn sm" data-tp="${esc(r.tp)}" data-d="${id}">Treinar</button>`:''}</div></div>`).join('')}</div></section>`:''}
+ <section class="sec"><div class="sechead"><h2>O essencial</h2></div><div class="grid2">${s.essencial.map(e=>`<div class="card pad ess"><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p></div>`).join('')}</div></section>
+ <section class="sec grid2" style="align-items:start">
+  <div><div class="sechead"><h2>Macetes</h2></div><div style="display:grid;gap:12px">${s.macetes.map(m=>`<div class="mac"><b>${esc(m.t)}</b><span class="muted">${esc(m.p)}</span></div>`).join('')}</div></div>
+  <div><div class="sechead"><h2>Pegadinhas da FGV</h2></div><div class="card pad" style="padding-top:8px;padding-bottom:8px">${s.pegadinhas.map(p=>`<div class="warn">${WARN}<span>${esc(p)}</span></div>`).join('')}</div></div>
+ </section>
+ ${s.numeros.length?`<section class="sec"><div class="sechead"><h2>Números que caem</h2></div><div class="card pad"><dl class="num">${s.numeros.map(n=>`<dt>${esc(n[0])}</dt><dd>${esc(n[1])}</dd>`).join('')}</dl></div></section>`:''}`;
+}
+
+/* ---------- QUESTÕES ---------- */
+function pool({d='all',tp=null,wrong=false}){return Q.filter(x=>(d==='all'||x.d===d)&&(!tp||x.tp===tp)&&(!wrong||S.ans[x.id]===0))}
+function startQuiz(o){
+ let items;
+ if(o.sim){
+  const quota=C.study.map(s=>({d:s.id,f:s.q*50/80})).map(x=>({...x,n:Math.floor(x.f),r:x.f%1}));
+  let left=50-quota.reduce((a,b)=>a+b.n,0);quota.sort((a,b)=>b.r-a.r).forEach(x=>{if(left>0){x.n++;left--}});
+  items=quota.flatMap(x=>shuffle(pool({d:x.d})).slice(0,x.n));
+  const order=C.study.map(s=>s.id);items.sort((a,b)=>order.indexOf(a.d)-order.indexOf(b.d));
+ } else items=shuffle(pool(o)).slice(0,o.n||20);
+ if(!items.length){toast('Nenhuma questão encontrada com esse filtro.');return}
+ V.quiz={ids:items.map(x=>x.id),i:0,pick:{},done:false,label:o.label||'Treino'};
+ go('questoes');
+}
+const QI=id=>Q.find(x=>x.id===id);
+function rQuest(){
+ const z=V.quiz;
+ if(!z)return rSetup();
+ if(z.done)return rResult();
+ const x=QI(z.ids[z.i]),p=z.pick[z.i],s=D[x.d],L='ABCD';
+ const answered=p!==undefined;
+ app.innerHTML=`
+ <div class="prog"><button class="link" data-act="quit" style="padding:0">Encerrar</button><div class="bar"><i style="width:${pct(z.i+(answered?1:0),z.ids.length)}%"></i></div><span class="small muted" style="white-space:nowrap">${z.i+1} de ${z.ids.length}</span></div>
+ <article class="card pad" style="padding:clamp(20px,3.4vw,36px)">
+  <div class="qhead">${ic(x.d,'s')}<span class="qtag"><b>${esc(s.nome)}</b> · ${esc(x.tp)}</span><span class="qtag ex">${x.ex} Exame · ${x.y}</span></div>
+  <p class="stem">${esc(x.t)}</p>
+  <div class="opts ${answered?'locked':''}" role="radiogroup">${x.a.map((a,i)=>{let c='';if(answered){if(i===x.c)c='ok';else if(i===p)c='bad';else c='dim'}return `<button class="opt ${c}" data-pick="${i}" role="radio" aria-checked="${p===i}"><span class="l">${L[i]}</span><span>${esc(a)}</span></button>`}).join('')}</div>
+  ${answered?`<div class="fb">${p===x.c?`<div class="verdict g">${CHECK} Correta</div>`:`<div class="verdict r">${CROSS} Resposta certa: ${L[x.c]}</div>`}
+   ${x.why?`<p>${esc(x.why)}</p>`:''}${x.law?`<div class="law">Base legal: ${esc(x.law)}</div>`:''}
+   ${Object.keys(x.w).length?`<details><summary>Por que as outras estão erradas</summary>${Object.entries(x.w).map(([k,v])=>`<p class="wrong"><b>${k})</b> ${esc(v)}</p>`).join('')}</details>`:''}</div>`:''}
+  <div class="qnav"><button class="btn sm" data-act="prev" ${z.i?'':'disabled'}>Anterior</button>${answered?`<button class="btn pri" data-act="next">${z.i+1<z.ids.length?'Próxima':'Ver resultado'}</button>`:`<span class="tiny muted">Toque em uma alternativa · teclas A a D</span>`}</div>
+ </article>`;
+}
+function rSetup(){
+ const q=V.qset,avail=pool({d:q.d,wrong:q.wrong}).length,wrongAll=Object.values(S.ans).filter(v=>v===0).length;
+ app.innerHTML=`
+ <h1>Questões de prova</h1>
+ <p class="lead" style="margin-top:12px">${Q.length} questões reais da FGV, dos Exames ${C.meta.exames}, com o gabarito oficial e a base legal logo após cada resposta.</p>
+ <div class="setup" style="margin-top:28px">
+  <div class="card pad">
+   <p class="label">Matéria</p>
+   <div class="chips rail"><button class="chip plain" data-qd="all" aria-pressed="${q.d==='all'}">Todas</button>${C.study.map(s=>`<button class="chip" data-qd="${s.id}" aria-pressed="${q.d===s.id}">${ic(s.id,'s')}${esc(short(s.id))}</button>`).join('')}</div>
+   <p class="label" style="margin-top:24px">Quantidade</p>
+   <div class="seg" style="margin:0;display:inline-flex">${[10,20,50].map(n=>`<button aria-selected="${q.n===n}" data-qn="${n}">${n} questões</button>`).join('')}</div>
+   <label style="display:flex;align-items:center;gap:10px;margin-top:22px;font-size:16px;min-height:44px;cursor:pointer"><input type="checkbox" id="onlywrong" ${q.wrong?'checked':''} style="width:20px;height:20px;accent-color:var(--blue)"> Só as que eu errei <span class="muted small">(${wrongAll})</span></label>
+   <div style="display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap"><button class="btn pri" data-act="start" ${avail?'':'disabled'}>Começar</button><span class="small muted">${avail} disponíveis</span></div>
+  </div>
+  <div class="card pad simcard" style="background:linear-gradient(160deg,#1d1d1f,#3a3a3c);color:#f5f5f7;border:0">
+   <h2 style="color:#fff">Simulado de 50</h2>
+   <p style="margin-top:10px;color:#c7c7cc">50 questões sorteadas na mesma proporção da prova real: 5 de Ética, 4 de Constitucional, 4 de Civil e assim por diante.</p>
+   <button class="btn" data-act="sim" style="margin-top:20px;background:#fff;color:#1d1d1f">Fazer simulado</button>
+   <p class="tiny" style="margin-top:18px;color:#a1a1a6">Meta: 25 acertos (50%), a mesma régua da aprovação.</p>
+  </div>
+ </div>`;
+}
+function rResult(){
+ const z=V.quiz,items=z.ids.map(QI);let ok=0;const by={};
+ items.forEach((x,i)=>{const r=z.pick[i]===x.c;ok+=r;(by[x.d]=by[x.d]||{t:0,ok:0}).t++;by[x.d].ok+=r});
+ const P=pct(ok,items.length),col=P>=50?'var(--green)':'var(--red)';
+ const wrong=items.map((x,i)=>({x,i})).filter(o=>z.pick[o.i]!==o.x.c);
+ app.innerHTML=`
+ <div class="card pad res" style="padding:clamp(22px,4vw,40px)">
+  <div class="ring" style="--p:${P};--c:${col}"><div><div><b>${ok}/${items.length}</b><div class="small muted">${P}%</div></div></div></div>
+  <div style="flex:1;min-width:240px"><h1 style="font-size:clamp(30px,4vw,42px)">${P>=70?'Excelente.':P>=50?'Na linha de aprovação.':'Ainda abaixo da linha.'}</h1>
+  <p class="lead" style="margin-top:10px">${P>=50?'Você acertou metade ou mais, que é o que a prova exige. Revise os erros para ganhar margem.':'A aprovação exige 50%. Revise as explicações das que errou e refaça só elas.'}</p>
+  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">${wrong.length?`<button class="btn pri" data-act="redo">Refazer as ${wrong.length} erradas</button>`:''}<button class="btn" data-act="new">Novo treino</button></div></div>
+ </div>
+ <section class="sec split">
+  <div class="card pad"><h3 style="margin-bottom:10px">Por matéria</h3>${Object.entries(by).map(([d,v])=>`<div class="drow">${ic(d,'s')}<span>${esc(D[d].nome)}</span><div class="bar"><i style="width:${pct(v.ok,v.t)}%;background:${pct(v.ok,v.t)>=50?'var(--green)':'var(--red)'}"></i></div><span class="small" style="text-align:right;font-variant-numeric:tabular-nums">${v.ok}/${v.t}</span></div>`).join('')}</div>
+  <div class="card pad"><h3>Revise os erros</h3>${wrong.length?wrong.slice(0,40).map(({x,i})=>`<details><summary>${esc(D[x.d].nome)} · ${x.ex}, questão ${x.id.split('-')[1]}</summary><p class="small" style="margin-top:8px">Certa: <b>${'ABCD'[x.c]}</b>) ${esc(x.a[x.c])}</p><p class="small muted" style="margin-top:6px">${esc(x.why||(x.law?'Base legal: '+x.law:''))}</p></details>`).join(''):'<p class="muted" style="margin-top:8px">Nenhum erro. Parabéns!</p>'}</div>
+ </section>`;
+}
+
+/* ---------- DISCURSIVAS ---------- */
+const VLAB={correto:['g','Correto',CHECK],meio:['o','Meio correto',HALF],incorreto:['r','Incorreto',CROSS]};
+function rDisc(){
+ if(V.disc!==null)return rDiscOne(V.disc);
+ app.innerHTML=`<h1>Discursivas</h1><p class="lead" style="margin-top:12px">Dez perguntas para responder com suas palavras. Ao corrigir, você recebe o veredito, a correção completa e o porquê.</p>
+ <div class="dlist" style="margin-top:28px">${C.disc.map((d,i)=>{const r=S.disc[i];const v=r&&VLAB[r.v];return `<button class="card ditem" data-disc="${i}">${ic(d.d)}<div><div class="tiny muted">${esc(D[d.d].nome)} · ${esc(d.tema)}</div><div style="font-weight:500;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(d.q)}</div></div>${v?`<span class="badge ${v[0]}">${v[1]}</span>`:'<span class="badge n">A fazer</span>'}</button>`}).join('')}</div>`;
+}
+function rDiscOne(i){
+ const d=C.disc[i],r=S.disc[i]||{},v=r.v&&VLAB[r.v];
+ app.innerHTML=`<button class="link back" data-act="dlist">‹ Discursivas</button>
+ <article class="card pad" style="padding:clamp(20px,3.4vw,36px)">
+  <div class="qhead">${ic(d.d,'s')}<span class="qtag"><b>${esc(D[d.d].nome)}</b> · ${esc(d.tema)}</span><span class="qtag ex">${i+1} de ${C.disc.length}</span></div>
+  <p class="stem">${esc(d.q)}</p>
+  <label for="dtxt" class="label" style="display:block;margin-top:22px">Sua resposta</label>
+  <textarea id="dtxt" placeholder="Escreva como se estivesse na prova: responda e diga o fundamento.">${esc(r.txt||S['draft'+i]||'')}</textarea>
+  <div class="qnav"><span class="tiny muted" id="dcount"></span><button class="btn pri" data-act="grade" id="gbtn">${v?'Corrigir de novo':'Corrigir'}</button></div>
+  ${v?`<div class="vbox ${v[0]}"><div class="verdict ${v[0]}" style="margin:0">${v[2]} <span class="big">${v[1]}</span></div>
+   ${r.fb?`<p style="margin-top:10px">${esc(r.fb)}</p>`:''}
+   ${(r.hit&&r.hit.length)||(r.miss&&r.miss.length)?`<ul class="pts">${(r.hit||[]).map(h=>`<li style="color:var(--green)">${CHECK}<span style="color:var(--ink)">${esc(h)}</span></li>`).join('')}${(r.miss||[]).map(h=>`<li style="color:var(--red)">${CROSS}<span style="color:var(--ink)">Faltou: ${esc(h)}</span></li>`).join('')}</ul>`:''}
+   <div class="ans"><h3>Correção</h3><p>${esc(d.r)}</p></div>
+   <div class="ans"><h3>Por quê</h3><p>${esc(d.why)}</p><p class="law" style="margin-top:12px">${esc(d.base)}</p></div>
+   <p class="tiny muted" style="margin-top:12px">${r.ai?'Correção feita pelo Claude a partir do gabarito.':'Correção automática pelos pontos-chave do gabarito.'}</p></div>`:''}
+  <div class="qnav"><button class="btn sm" data-act="dprev" ${i?'':'disabled'}>Anterior</button><button class="btn sm" data-act="dnext" ${i+1<C.disc.length?'':'disabled'}>Próxima</button></div>
+ </article>`;
+ const ta=$('#dtxt'),cnt=$('#dcount');const upd=()=>{cnt.textContent=ta.value.trim().split(/\s+/).filter(Boolean).length+' palavras';S['draft'+i]=ta.value;save()};ta.addEventListener('input',upd);upd();
+}
+function kwGrade(d,txt){
+ const t=' '+norm(txt);const has=k=>new RegExp('(^|[^a-z0-9])'+norm(k).replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).test(t);
+ const hit=[],miss=[];
+ d.pts.forEach(p=>{const ok=p.kw.some(has)&&(!p.all||p.all.every(has));(ok?hit:miss).push(p.p)});
+ const r=hit.length/d.pts.length;
+ return{v:r>=.75?'correto':r>=.34?'meio':'incorreto',hit,miss,fb:`Você cobriu ${hit.length} de ${d.pts.length} pontos-chave da resposta esperada.`,ai:false};
+}
+async function aiGrade(d,txt){
+ const sample=sampleP?await sampleP:null;if(!sample)return null;
+ const prompt=`Você é um corretor do Exame da OAB. Avalie a resposta do aluno comparando com o gabarito.
+Responda SOMENTE com JSON no formato {"veredito":"correto"|"meio"|"incorreto","acertos":["..."],"faltou":["..."],"comentario":"..."}.
+Critérios: "correto" se a resposta traz a conclusão certa e o essencial do fundamento; "meio" se acerta parte (conclusão certa sem fundamento, ou fundamento incompleto); "incorreto" se a conclusão está errada ou não responde.
+"acertos" e "faltou" são frases curtas tiradas dos pontos-chave. "comentario" tem no máximo 3 frases, em português, falando diretamente com o aluno.
+PERGUNTA: ${d.q}
+GABARITO: ${d.r}
+FUNDAMENTO: ${d.base}
+PONTOS-CHAVE: ${d.pts.map(p=>p.p).join('; ')}
+RESPOSTA DO ALUNO: """${txt.slice(0,4000)}"""`;
+ const ctl=new AbortController();const h=setTimeout(()=>ctl.abort(),45000);
+ try{const j=await sample.json(prompt,{signal:ctl.signal,modelTier:'default'});clearTimeout(h);
+  const v=j&&String(j.veredito||'').toLowerCase();const vv=v.startsWith('corr')?'correto':v.startsWith('meio')?'meio':v.startsWith('inc')?'incorreto':null;
+  if(!vv)return null;return{v:vv,hit:(j.acertos||[]).slice(0,6).map(String),miss:(j.faltou||[]).slice(0,6).map(String),fb:String(j.comentario||''),ai:true}}
+ catch(e){clearTimeout(h);return null}
+}
+async function grade(i){
+ const txt=$('#dtxt').value;if(txt.trim().split(/\s+/).length<6){toast('Escreva pelo menos uma frase completa.');return}
+ const b=$('#gbtn');b.disabled=true;b.innerHTML='<span class="spin"></span> Corrigindo';
+ let res=null;try{res=await aiGrade(C.disc[i],txt)}catch(e){res=null}
+ if(!res)res=kwGrade(C.disc[i],txt);
+ S.disc[i]={txt,...res};save();if(V.tab==='discursivas'&&V.disc===i)rDiscOne(i);
+}
+
+/* ---------- FLASHCARDS ---------- */
+function deck(d,err){return C.flash.map((c,i)=>({c,i})).filter(o=>(d==='all'||o.c[0]===d)&&(!err||S.fc[o.i]===0)).map(o=>o.i)}
+function startDeck(d,err){const ids=shuffle(deck(d,err));if(!ids.length){toast('Nenhum cartão para revisar aqui.');return false}V.fdeck=d;V.fc={ids,pos:0,flip:false,ok:0,err:0,errMode:!!err};return true}
+function rFlash(){
+ if(!V.fc)startDeck(V.fdeck,false);
+ const f=V.fc,decks=['all',...C.study.map(s=>s.id)];
+ const chips=decks.map(d=>{const n=deck(d).length;if(!n)return '';return d==='all'?`<button class="chip plain" data-fd="all" aria-pressed="${V.fdeck==='all'}">Todos · ${n}</button>`:`<button class="chip" data-fd="${d}" aria-pressed="${V.fdeck===d}">${ic(d,'s')}${esc(short(d))} · ${n}</button>`}).join('');
+ const errs=deck(V.fdeck,true).length;
+ let body;
+ if(f.pos>=f.ids.length){
+  body=`<div class="card pad" style="text-align:center;padding:48px 24px"><h2>Baralho concluído</h2><p class="lead" style="margin:12px auto 0">Você marcou <b style="color:var(--green)">${f.ok} acertos</b> e <b style="color:var(--red)">${f.err} erros</b>.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap">${errs?`<button class="btn pri" data-act="ferr">Revisar os ${errs} que errei</button>`:''}<button class="btn" data-act="frestart">Recomeçar</button></div></div>`;
+ } else {
+  const c=C.flash[f.ids[f.pos]],st=S.fc[f.ids[f.pos]];
+  body=`<div class="prog"><span class="small muted" style="white-space:nowrap">${f.pos+1} de ${f.ids.length}</span><div class="bar"><i style="width:${pct(f.pos,f.ids.length)}%"></i></div><span class="small" style="white-space:nowrap"><b style="color:var(--green)">${f.ok}</b> · <b style="color:var(--red)">${f.err}</b></span></div>
+  <div class="flip"><div class="fcard ${f.flip?'on':''}" id="fcard" role="button" tabindex="0" aria-label="Virar cartão">
+   <div class="face"><div class="qhead">${ic(c[0],'s')}<span class="qtag">${esc(D[c[0]].nome)}</span>${st===0?'<span class="badge r" style="margin-left:auto">Errei antes</span>':st===1?'<span class="badge g" style="margin-left:auto">Já acertei</span>':''}</div><div class="txt">${esc(c[1])}</div><p class="fhint">Toque para ver a resposta · espaço</p></div>
+   <div class="face b"><div class="qhead">${ic(c[0],'s')}<span class="qtag">Resposta</span></div><div class="txt">${esc(c[2])}</div><p class="fhint">Seja honesto: você sabia?</p></div>
+  </div></div>
+  <div class="fbtns"><button class="btn err" data-fmark="0" ${f.flip?'':'disabled'}>Errei</button><button class="btn ok" data-fmark="1" ${f.flip?'':'disabled'}>Acertei</button></div>`;
+ }
+ app.innerHTML=`<div class="fwrap"><h1>Flashcards</h1><p class="lead" style="margin-top:12px">Leia a pergunta, tente lembrar, vire o cartão e marque se acertou. Os erros ficam guardados para você revisar.</p>
+ <div class="chips rail" style="margin-top:22px">${chips}</div>
+ ${errs&&f.pos<f.ids.length&&!f.errMode?`<button class="link" data-act="ferr">Revisar só os ${errs} que errei</button>`:''}
+ <div style="margin-top:14px">${body}</div></div>`;
+}
+
+/* ---------- PROVÁVEIS ---------- */
+function rProv(){
+ const top=C.prov.top.slice().sort((a,b)=>b.chance-a.chance||b.exp-a.exp).slice(0,V.pall?30:15),dl=daysLeft();
+ const dist=C.study.slice().sort((a,b)=>b.q-a.q);
+ app.innerHTML=`<h1>Mais prováveis</h1>
+ <p class="lead" style="margin-top:12px">Os temas com mais chance de cair no ${C.meta.edicao}, prova objetiva em 10 de janeiro de 2027 (faltam ${dl} dias). A prova é nacional e unificada: no Tocantins ela é a mesma de todo o país.</p>
+ <div class="split" style="margin-top:28px">
+  <div class="card pad"><div class="sechead" style="margin-bottom:6px"><h2>Ranking de temas</h2><span class="tiny muted">Chance de pelo menos 1 questão</span></div>
+  ${top.map((r,k)=>{const open=V.pexp[r.tp];const notes=C.hot[r.tp]||[];return `<div class="prow"><span class="rank">${k+1}</span>${ic(r.d,'s')}<button style="text-align:left" data-pexp="${esc(r.tp)}" aria-expanded="${!!open}"><div class="t">${esc(r.tp)}</div><div class="tiny muted">${esc(D[r.d].nome)}${notes.length?` · <span style="color:var(--blue)">${open?'fechar':'o que revisar'}</span>`:''}</div></button><div class="bar"><i style="width:${r.chance}%"></i></div><b style="text-align:right;font-variant-numeric:tabular-nums">${r.chance}%</b><span class="act">${r.n?`<button class="btn sm" data-tp="${esc(r.tp)}" data-d="${r.d}">Treinar ${r.n}</button>`:''}</span>${open&&notes.length?`<ul class="pdet">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`}).join('')}
+  <button class="link" data-act="pall">${V.pall?'Mostrar menos':'Ver os 30 temas'}</button></div>
+  <div style="display:grid;gap:16px">
+   <div class="card pad"><h3>Onde estão os pontos</h3><p class="small muted" style="margin:4px 0 10px">Questões por matéria no edital atual</p>${dist.map(s=>`<div class="drow" style="grid-template-columns:24px minmax(0,1fr) 70px 24px">${ic(s.id,'s')}<span class="small">${esc(s.nome)}</span><div class="bar"><i style="width:${pct(s.q,8)}%;background:linear-gradient(90deg,${s.g[0]},${s.g[1]})"></i></div><b class="small" style="text-align:right">${s.q}</b></div>`).join('')}</div>
+   <div class="card pad"><h3>Como calculamos</h3><p class="small muted" style="margin-top:8px">Classificamos por tema as ${Q.length} questões das 7 provas do seu material (Exames XXXIII a XXXIX) e combinamos com o mapeamento público das provas 35 a 45. A chance considera quantas questões a matéria tem hoje no edital. É uma estimativa, não uma garantia.</p>
+   <p class="small" style="margin-top:12px"><a href="https://trilhante.com.br/novidade/incidencia-de-assuntos-na-1a-fase-da-oab-ultimas-provas" target="_blank" rel="noopener">Incidência de assuntos, provas 35 a 45 (Trilhante)</a><br><a href="https://oab.estrategia.com/portal/ordem-das-questoes-na-oab" target="_blank" rel="noopener">Distribuição das questões (Estratégia OAB)</a><br><a href="https://blog.grupogen.com.br/juridico/postagens/exameoab/edital-oab-48/" target="_blank" rel="noopener">Datas do 48º Exame (GEN Jurídico)</a></p></div>
+  </div>
+ </div>
+ <p class="foot">Questões e gabaritos oficiais da FGV (Exames XXXIII a XXXIX). Resumos, macetes, flashcards, discursivas e as explicações do Exame XXXIX foram escritos para esta plataforma. Material de estudo, sem vínculo com a OAB ou a FGV.</p>`;
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-act],#fcard');if(!t)return;const ds=t.dataset;
+ if(ds.tab){if(ds.tab===V.tab){V.subj=null;if(ds.tab==='questoes'&&V.quiz&&V.quiz.done)V.quiz=null;if(ds.tab==='discursivas')V.disc=null}go(ds.tab);return}
+ if(ds.subj){V.subj=ds.subj;render();window.scrollTo({top:0});return}
+ if(ds.train){V.qset.d=ds.train;startQuiz({d:ds.train,n:20,label:D[ds.train].nome});return}
+ if(ds.tp){startQuiz({d:ds.d,tp:ds.tp,n:20,label:ds.tp});return}
+ if(ds.fdeck){startDeck(ds.fdeck,false);go('flashcards');return}
+ if(ds.qd){V.qset.d=ds.qd;rSetup();return}
+ if(ds.qn){V.qset.n=+ds.qn;rSetup();return}
+ if(ds.pick!==undefined){const z=V.quiz;if(z.pick[z.i]!==undefined)return;const x=QI(z.ids[z.i]);z.pick[z.i]=+ds.pick;S.ans[x.id]=+ds.pick===x.c?1:0;save();rQuest();const fb=document.querySelector('.fb');if(fb&&fb.getBoundingClientRect().top>innerHeight-120)fb.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(ds.disc!==undefined){V.disc=+ds.disc;render();window.scrollTo({top:0});return}
+ if(ds.fd){startDeck(ds.fd,false);rFlash();return}
+ if(ds.fmark!==undefined){fmark(+ds.fmark);return}
+ if(ds.pexp!==undefined){V.pexp[ds.pexp]=!V.pexp[ds.pexp];rProv();return}
+ if(t.id==='fcard'){V.fc.flip=!V.fc.flip;t.classList.toggle('on',V.fc.flip);document.querySelectorAll('[data-fmark]').forEach(b=>b.disabled=!V.fc.flip);return}
+ const a=ds.act;if(!a)return;
+ const z=V.quiz;
+ ({home(){V.subj=null;render();window.scrollTo({top:0})},
+  start(){V.qset.wrong=$('#onlywrong').checked;startQuiz({...V.qset,label:'Treino'})},
+  sim(){startQuiz({sim:true,label:'Simulado'})},
+  next(){if(z.i+1<z.ids.length)z.i++;else z.done=true;rQuest();window.scrollTo({top:0})},
+  prev(){if(z.i>0){z.i--;rQuest();window.scrollTo({top:0})}},
+  quit(){const n=Object.keys(z.pick).length;if(n){z.done=true}else V.quiz=null;rQuest();window.scrollTo({top:0})},
+  redo(){const ids=z.ids.filter((id,i)=>z.pick[i]!==QI(id).c);V.quiz={ids:shuffle(ids),i:0,pick:{},done:false};rQuest();window.scrollTo({top:0})},
+  new(){V.quiz=null;rQuest()},
+  dlist(){V.disc=null;rDisc()},
+  dprev(){V.disc--;rDiscOne(V.disc);window.scrollTo({top:0})},
+  dnext(){V.disc++;rDiscOne(V.disc);window.scrollTo({top:0})},
+  grade(){grade(V.disc)},
+  ferr(){if(startDeck(V.fdeck,true))rFlash()},
+  frestart(){startDeck(V.fdeck,false);rFlash()},
+  pall(){V.pall=!V.pall;rProv()}})[a]?.();
+});
+document.addEventListener('change',e=>{if(e.target.id==='onlywrong'){V.qset.wrong=e.target.checked;rSetup()}});
+function fmark(v){const f=V.fc;if(!f.flip)return;const id=f.ids[f.pos];S.fc[id]=v;save();v?f.ok++:f.err++;f.pos++;f.flip=false;rFlash()}
+document.addEventListener('keydown',e=>{
+ if(!C||e.metaKey||e.ctrlKey||e.altKey||/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+ const k=e.key.toLowerCase();
+ if(V.tab==='questoes'&&V.quiz&&!V.quiz.done){const i='abcd'.indexOf(k)>-1?'abcd'.indexOf(k):'1234'.indexOf(k);
+  if(i>-1){const b=document.querySelector(`[data-pick="${i}"]`);if(b){b.click();e.preventDefault()}}
+  else if((k==='enter'||k==='arrowright')&&V.quiz.pick[V.quiz.i]!==undefined){document.querySelector('[data-act=next]')?.click();e.preventDefault()}}
+ if(V.tab==='flashcards'&&V.fc&&V.fc.pos<V.fc.ids.length){
+  if(k===' '){$('#fcard')?.click();e.preventDefault()}
+  else if(V.fc.flip&&(k==='arrowleft'||k==='1'))fmark(0);
+  else if(V.fc.flip&&(k==='arrowright'||k==='2'))fmark(1)}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==V.tab){V.tab=h;render();window.scrollTo({top:0})}});
+
+/* ---------- BOOT ---------- */
+Promise.all([fetch('questoes.json').then(r=>r.json()),fetch('conteudo.json').then(r=>r.json())]).then(([q,c])=>{
+ Q=q;C=c;C.study.forEach(s=>D[s.id]=s);
+ const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))V.tab=h;
+ render();
+}).catch(()=>{app.innerHTML='<div class="card empty"><h2>Não foi possível carregar o material.</h2><p style="margin-top:8px">Recarregue a página para tentar de novo.</p></div>'});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+}
+</script>
+</body>
+</html>
